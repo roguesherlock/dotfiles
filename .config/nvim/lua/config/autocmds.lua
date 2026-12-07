@@ -1,6 +1,27 @@
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 
+-- Multicursor: draw extra cursors like the real cursor in every colorscheme.
+-- Nvim's default links MCursor to CurSearch, so after gl/ga (which search)
+-- extra cursors look like search matches. Themes that style MCursor are left alone.
+local function style_mcursor()
+  if vim.api.nvim_get_hl(0, { name = "MCursor" }).link ~= "CurSearch" then
+    return
+  end
+  local cursor = vim.api.nvim_get_hl(0, { name = "Cursor", link = false })
+  if cursor.bg then
+    vim.api.nvim_set_hl(0, "MCursor", { link = "Cursor" })
+  else
+    vim.api.nvim_set_hl(0, "MCursor", { reverse = true })
+  end
+end
+vim.api.nvim_create_autocmd("ColorScheme", {
+  desc = "Style multicursor cursors like the real cursor",
+  group = vim.api.nvim_create_augroup("user-mcursor-hl", { clear = true }),
+  callback = style_mcursor,
+})
+style_mcursor()
+
 -- Highlight yanked and pasted text
 --  See `:help vim.hl.hl_op()`
 vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
