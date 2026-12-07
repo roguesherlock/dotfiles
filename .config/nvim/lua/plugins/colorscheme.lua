@@ -302,6 +302,9 @@ return {
         h.WhichKeyBorder = { fg = c.border, bg = c.bg_alt }
         h.WhichKeyFloat = { bg = c.bg_alt }
         h.NormalFloat = { bg = c.bg_alt }
+        -- Multicursor: draw extra cursors like the real cursor. The default links
+        -- to CurSearch, so after gl/ga (which search) they looked like search matches.
+        h.MCursor = { fg = c.bg_main, bg = c.cursor }
         --
         --   h.SnacksPickerBorder = { fg = c.border, bg = bg }
         --   h.SnacksPickerFooter = { bg = bg }
