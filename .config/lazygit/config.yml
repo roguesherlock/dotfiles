@@ -1,6 +1,4 @@
 gui:
-  authorColors: {}
-  branchColors: {}
   scrollHeight: 2
   scrollPastBottom: true
   mouseEvents: true
@@ -22,10 +20,13 @@ gui:
   showBottomLine: true
   commandLogSize: 8
   splitDiff: auto
+  theme:
+    authorColors: {}
+    branchColorPatterns: {}
 git:
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --paging=never
+      command: delta --paging=never
       useConfig: false
   commit:
     signOff: false

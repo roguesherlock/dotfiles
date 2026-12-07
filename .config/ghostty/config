@@ -1,8 +1,8 @@
 # font-family = "Monaspace Argon Frozen"
 # font-family = "Monaspace Neon Frozen"
-# font-family = "Input Mono Narrow"
+font-family = "Input Mono Narrow"
 # font-family = "Geist Mono"
-font-family = "Berkeley Mono Variable"
+# font-family = "Berkeley Mono Variable"
 # font-family = "CommitMono Nerd Font"
 # font-family = "JetBrains Mono"
 # font-family = "SF Mono"
@@ -33,7 +33,9 @@ unfocused-split-opacity=0.75
 auto-update-channel=tip
 # background-opacity=0.85
 # background-blur=true
-# custom-shader=shaders/cursor_warp.glsl  # disabled - battery drain
+# Custom shaders keep a render loop active while focused; comment out to save battery.
+# custom-shader = shaders/kitty_cursor_trail.glsl
+custom-shader = shaders/cursor_warp.glsl
 
 quick-terminal-position = center
 quick-terminal-animation-duration = 0

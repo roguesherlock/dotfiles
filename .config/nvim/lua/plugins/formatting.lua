@@ -7,7 +7,7 @@ return {
     config = function()
       local map = require("user.util").map
 
-      local javascript_formatter = { "oxfmt", "biome", "prettier", stop_after_first = true }
+      local javascript_formatter = { "oxfmt", "prettier", stop_after_first = true }
 
       -- use deno_fmt if in deno project, otherwise prettier
       -- local javascript_formatter = function(bufnr)
@@ -62,26 +62,6 @@ return {
           markdown = javascript_formatter,
           yaml = javascript_formatter,
           php = { "pint" },
-        },
-        formatters = {
-          oxfmt = {
-            condition = function(_, ctx)
-              return vim.fs.find({ ".oxfmtrc.json", ".oxfmtrc.jsonc" }, {
-                path = ctx.filename,
-                upward = true,
-                stop = vim.uv.os_homedir(),
-              })[1] ~= nil
-            end,
-          },
-          biome = {
-            condition = function(_, ctx)
-              return vim.fs.find({ "biome.json", "biome.jsonc" }, {
-                path = ctx.filename,
-                upward = true,
-                stop = vim.uv.os_homedir(),
-              })[1] ~= nil
-            end,
-          },
         },
       })
 

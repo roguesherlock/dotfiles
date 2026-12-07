@@ -167,6 +167,9 @@ install ~/Developer/dotfiles/.config/warp/themes ~/.warp/themes
 mkdir -p ~/.local/bin
 install ~/Developer/dotfiles/bin/powermon ~/.local/bin/powermon
 
+# rex
+install ~/Developer/dotfiles/.config/rex ~/.config/rex
+
 # prise
 install ~/Developer/dotfiles/.config/prise/init.lua ~/.config/prise/init.lua
 

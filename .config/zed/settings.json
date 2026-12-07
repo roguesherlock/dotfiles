@@ -7,6 +7,9 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "cursor_animation": {
+    "enabled": true
+  },
   "disable_ai": true,
   "cli_default_open_behavior": "existing_window",
   "document_symbols": "on",
@@ -26,14 +29,14 @@
     "provider": "zed",
   },
   "ui_font_size": 12.0,
-  "ui_font_family": "Berkeley Mono Variable",
-  "buffer_font_family": "Berkeley Mono Variable",
+  "ui_font_family": "Lilex",
+  "buffer_font_family": "Lilex",
   "buffer_font_size": 12.0,
   "buffer_line_height": {
     "custom": 1.8,
   },
   "terminal": {
-    "font_family": "Berkeley Mono Variable",
+    "font_family": "Lilex",
     "bell": "system",
     "line_height": {
       "custom": 1.8,
@@ -75,7 +78,6 @@
     "claude-acp": {
       "type": "registry",
       "default_mode": "bypassPermissions",
-      "favorite_models": ["opus"],
     },
     "opencode": {
       "type": "registry",
@@ -150,10 +152,10 @@
     "default_width": 300.0,
   },
   "project_panel": {
+    "folder_indicator": "chevron",
     "dock": "left",
     "default_width": 300.0,
     "file_icons": true,
-    "folder_icons": false,
     "git_status": true,
     "auto_reveal_entries": true,
     "auto_fold_dirs": true,

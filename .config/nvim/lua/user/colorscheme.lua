@@ -148,6 +148,30 @@ function M.setup(config)
   end, {})
 end
 
+--- Write the kitty theme to current-theme.conf and reload every running kitty instance.
+--- `kitten themes --reload-in=all` only rewrites the file on macOS; the live reload
+--- has to go through the remote-control socket. kitty appends "-<pid>" to the
+--- `listen_on` path from kitty.conf, so the real socket is /tmp/kitty-<pid>, not /tmp/kitty.
+function M.set_kitty_theme(theme)
+  local kitten = "/Applications/kitty.app/Contents/MacOS/kitten"
+  if vim.fn.executable(kitten) ~= 1 then
+    return
+  end
+  vim.fn.system(kitten .. " themes --reload-in=none " .. theme)
+  local sockets = vim.fn.glob("/tmp/kitty-*", false, true)
+  local listen_on = vim.env.KITTY_LISTEN_ON
+  if listen_on and listen_on ~= "" then
+    table.insert(sockets, (listen_on:gsub("^unix:", "")))
+  end
+  local seen = {}
+  for _, sock in ipairs(sockets) do
+    if not seen[sock] then
+      seen[sock] = true
+      vim.fn.system(kitten .. " @ --to unix:" .. sock .. " load-config")
+    end
+  end
+end
+
 function M.set_ghostty_theme(theme)
   local config_path = vim.fn.expand("~/.config/ghostty/config")
   local real_path = vim.fn.resolve(config_path)
@@ -251,18 +275,14 @@ M.setup_termbg_sync = function(group)
     M.set_ghostty_theme(M.config.ghostty)
 
     -- Update other terminals
-    local kitty_socket = "unix:/tmp/kitty"
-    local kitten = "/Applications/kitty.app/Contents/MacOS/kitten"
     if light then
-      vim.fn.system(kitten .. " themes --reload-in=all " .. M.config.kitty.light)
-      vim.fn.system(kitten .. " @ --to " .. kitty_socket .. " load-config")
+      M.set_kitty_theme(M.config.kitty.light)
       M.set_zellij_theme(M.config.zellij.light)
       M.set_delta_theme(M.config.delta.light)
       M.set_yazi_theme(M.config.yazi.light)
       -- M.set_wezterm_theme(M.config.wezterm.light)
     else
-      vim.fn.system(kitten .. " themes --reload-in=all " .. M.config.kitty.dark)
-      vim.fn.system(kitten .. " @ --to " .. kitty_socket .. " load-config")
+      M.set_kitty_theme(M.config.kitty.dark)
       M.set_zellij_theme(M.config.zellij.dark)
       M.set_delta_theme(M.config.delta.dark)
       M.set_yazi_theme(M.config.yazi.dark)
