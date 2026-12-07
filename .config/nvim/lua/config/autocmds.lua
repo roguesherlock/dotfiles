@@ -1,14 +1,13 @@
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
---  See `:help vim.highlight.on_yank()`
-vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking (copying) text",
+-- Highlight yanked and pasted text
+--  See `:help vim.hl.hl_op()`
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  desc = "Highlight yanked and pasted text",
   group = vim.api.nvim_create_augroup("user-highlight-yank", { clear = true }),
   callback = function()
-    (vim.hl or vim.highlight).on_yank()
+    vim.hl.hl_op()
   end,
 })
 

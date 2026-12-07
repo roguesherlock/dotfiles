@@ -25,29 +25,6 @@ vim.diagnostic.config({
 
 vim.lsp.inline_completion.enable()
 
-local function restart_lsp(bufnr)
-  bufnr = bufnr or vim.api.nvim_get_current_buf()
-  local clients
-  if vim.lsp.get_clients then
-    clients = vim.lsp.get_clients({ bufnr = bufnr })
-  else
-    ---@diagnostic disable-next-line: deprecated
-    clients = vim.lsp.get_active_clients({ bufnr = bufnr })
-  end
-
-  for _, client in ipairs(clients) do
-    vim.lsp.stop_client(client.id)
-  end
-
-  vim.defer_fn(function()
-    vim.cmd("edit")
-  end, 100)
-end
-
-vim.api.nvim_create_user_command("LspRestart", function()
-  restart_lsp()
-end, {})
-
 local vue_language_server_path = vim.fn.stdpath("data")
   .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
 
@@ -370,9 +347,11 @@ local function on_attach(client, bufnr)
       cycle_references(bufnr, -1)
     end, "Previous LSP reference in buffer")
   end
-  map("<leader>lr", "<cmd>LspRestart<cr>", "[L]sp [R]estart")
-  map("<leader>li", "<cmd>LspInfo<cr>", "[l]sp [I]nfo")
-  map("<leader>lg", "<cmd>LspLog<cr>", "[l]sp lo[g]")
+  map("<leader>lr", "<cmd>lsp restart<cr>", "[L]sp [R]estart")
+  map("<leader>li", "<cmd>checkhealth vim.lsp<cr>", "[l]sp [I]nfo")
+  map("<leader>lg", function()
+    vim.cmd.tabnew(vim.lsp.log.get_filename())
+  end, "[l]sp lo[g]")
   map("<leader>tld", function()
     local config = vim.diagnostic.config().virtual_lines
     if config then

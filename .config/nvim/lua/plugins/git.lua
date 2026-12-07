@@ -67,51 +67,6 @@ return {
       end,
     },
   },
-  -- Neogit for git interface
-  {
-    "NeogitOrg/neogit",
-    enabled = false,
-    dependencies = {
-      "sindrets/diffview.nvim",
-    },
-    cmd = "Neogit",
-    event = "VeryLazy",
-    config = function()
-      require("neogit").setup({
-        integrations = {
-          diffview = true,
-        },
-        graph_style = "kitty",
-      })
-
-      local map = require("user.util").map
-      map("n", "<leader>gn", "<cmd>Neogit<cr>", { desc = "[G]it Open [N]eogit" })
-    end,
-  },
-  {
-    "sindrets/diffview.nvim",
-    enabled = false,
-    keys = {
-      { "<leader>gdo", "<cmd>DiffviewOpen<cr>", desc = "[G]it [D]iffview [o]pen" },
-      { "<leader>gdO", "<cmd>DiffviewFileHistory<cr>", desc = "[G]it [D]iffview [O]pen File History Panel" },
-    },
-    opts = {
-      keymaps = {
-        view = {
-          -- stylua: ignore
-          { "n", "q", function() require("diffview.actions").close() end, { desc = "Close" }, },
-        },
-        file_panel = {
-          -- stylua: ignore
-          { "n", "q", function() require("diffview.actions").close() end, { desc = "Close" }, },
-        },
-        file_history_panel = {
-          -- stylua: ignore
-          { "n", "q", function() require("diffview.actions").close() end, { desc = "Close" }, },
-        },
-      },
-    },
-  },
   {
     "esmuellert/codediff.nvim",
     branch = "main",

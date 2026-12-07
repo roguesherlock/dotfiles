@@ -40,7 +40,7 @@ local function title(title, icon, opts)
     title = string.format("%s %s (%s)", icon, title, vim.fs.basename(path or vim.uv.cwd() or ""))
   else
     if path ~= nil and buf_path ~= cwd then
-      title = require("plenary.path"):new(buf_path):make_relative(cwd)
+      title = vim.fs.relpath(cwd, buf_path) or vim.fn.fnamemodify(buf_path, ":~")
     else
       title = vim.fn.fnamemodify(cwd, ":t")
     end
@@ -54,7 +54,8 @@ return {
   lazy = false, -- make sure we load this during startup if it is your main colorscheme
   priority = 1000, -- make sure to load this before all the other start plugins
   dependencies = {
-    "elanmed/fzf-lua-frecency.nvim",
+    -- submodules are dev/test-only deps; their mini.nvim -> mini.test swap breaks lazy's checkout
+    { "elanmed/fzf-lua-frecency.nvim", submodules = false },
     "nvim-tree/nvim-web-devicons",
   },
   opts = function(_, opts)

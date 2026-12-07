@@ -84,18 +84,6 @@ return {
     },
   },
 
-  -- Zen mode for distraction-free writing
-  {
-    "folke/zen-mode.nvim",
-    enabled = false,
-    event = "VeryLazy",
-    dependencies = { "folke/twilight.nvim" },
-    cmd = "ZenMode",
-    config = function()
-      local map = require("user.util").map
-      map("n", "<leader>z", ":ZenMode<cr>", { desc = "Toggle [Z]en mode" })
-    end,
-  },
   -- Nvim recorder for macros
   {
     "chrisgrieser/nvim-recorder",
@@ -103,7 +91,7 @@ return {
       require("recorder").setup({
         mapping = {
           startStopRecording = "q",
-          playMacro = "Q",
+          playMacro = "@@",
         },
       })
     end,

@@ -41,9 +41,21 @@ end
 -- See `:help 'keywordprg'`
 map("n", "<leader>K", "<cmd>norm! K<cr>", { desc = "Keywordprg" })
 
--- Clear highlights on search when pressing <Esc> in normal mode
---  See `:help hlsearch`
-map("n", "<Esc>", "<cmd>nohlsearch<CR>")
+-- <Esc> in normal mode clears search highlights and extra cursors (like Zed).
+-- Needed because the native multicursor clear, <C-l>, is used for window navigation below.
+local mcursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mcursor_ns, 0, -1)
+end, { desc = "Clear search highlight and cursors" })
+
+-- Multicursor, Zed-style keys on top of native `:help multicursor`
+-- (Q toggles a cursor, zq{motion} places many, ]C/[C cycle, gQ restores; `n` skips a match)
+map("n", "gl", "1Q*", { desc = "Add cursor, go to next match of word" })
+map("n", "gL", "1Q#", { desc = "Add cursor, go to previous match of word" })
+map("n", "ga", "zq*", { desc = "Cursor on every match of word" }) -- replaces `ga`; use :ascii
+map("x", "gA", "QA", { desc = "Cursor per line, append at end" })
+map("x", "gI", "QI", { desc = "Cursor per line, insert at start" })
 
 -- Diagnostic keymaps
 map("n", "<leader>q", function()
